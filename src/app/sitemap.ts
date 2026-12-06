@@ -1,28 +1,22 @@
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://badritech.dev";
-
-  // Static routes
   const routes = [
     "",
+    "/about",
     "/products",
-    "/products/greatgoga",
-    "/products/bhagavad-gita",
     "/products/truvideo-demo",
     "/products/nckit-demo",
+    "/products/greatgoga",
+    "/products/bhagavad-gita",
     "/sdks",
-    "/documentation",
-    "/downloads",
-    "/roadmap",
-    "/changelog",
     "/contact",
   ];
 
   return routes.map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly",
-    priority: route === "" ? 1.0 : route.startsWith("/products/") ? 0.8 : 0.6,
+    url: route || "/",
+    lastModified: new Date("2026-12-06"),
+    changeFrequency: "monthly",
+    priority: route === "" ? 1.0 : route.startsWith("/products") ? 0.85 : 0.7,
   }));
 }

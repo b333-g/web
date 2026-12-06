@@ -8,6 +8,9 @@
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
   
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
   --color-card: hsl(var(--card));
   --color-card-foreground: hsl(var(--card-foreground));
   
@@ -17,49 +20,56 @@
   --color-accent: hsl(var(--accent));
   --color-accent-foreground: hsl(var(--accent-foreground));
   
-  --font-sans: var(--font-inter), sans-serif;
-  --font-display: var(--font-outfit), sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-outfit), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 @variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: 220 30% 98%; /* soft white-gray */
-  --foreground: 240 10% 4%; /* deep charcoal black */
+  --background: 225 28% 98%;
+  --foreground: 228 28% 10%;
   
   --card: 0 0% 100%;
-  --card-foreground: 240 10% 4%;
+  --card-foreground: 228 28% 10%;
   
-  --primary: 262 83% 58%; /* violet/indigo */
-  --primary-foreground: 210 40% 98%;
+  --primary: 252 78% 56%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 192 88% 38%;
+  --secondary-foreground: 0 0% 100%;
   
-  --muted: 240 5.9% 90%;
-  --muted-foreground: 240 3.8% 46%;
+  --muted: 224 16% 92%;
+  --muted-foreground: 225 14% 40%;
   
-  --accent: 262 83% 95%;
-  --accent-foreground: 262 83% 30%;
+  --accent: 252 78% 95%;
+  --accent-foreground: 252 78% 36%;
   
-  --border: 240 5.9% 88%;
+  --border: 224 16% 87%;
   --radius: 0.75rem;
 }
 
 .dark {
-  --background: 240 10% 0%; /* Pure pitch black */
-  --foreground: 0 0% 98%; /* soft white */
+  --background: 232 24% 4%;
+  --foreground: 220 20% 97%;
   
-  --card: 240 5.9% 4%; /* very dark gray card */
-  --card-foreground: 0 0% 98%;
+  --card: 230 22% 7%;
+  --card-foreground: 220 20% 97%;
   
-  --primary: 262 83% 64%; /* glowing violet */
-  --primary-foreground: 240 10% 0%;
+  --primary: 254 84% 66%;
+  --primary-foreground: 232 24% 5%;
+
+  --secondary: 190 90% 48%;
+  --secondary-foreground: 232 24% 5%;
   
-  --muted: 240 5.9% 8%;
-  --muted-foreground: 240 5% 65%;
+  --muted: 230 16% 12%;
+  --muted-foreground: 222 12% 65%;
   
-  --accent: 262 83% 15%;
-  --accent-foreground: 262 83% 85%;
+  --accent: 254 84% 15%;
+  --accent-foreground: 254 84% 88%;
   
-  --border: 240 5.9% 10%; /* ultra-fine border lines */
+  --border: 230 16% 14%;
 }
 
 * {
@@ -74,49 +84,52 @@ html {
 body {
   background-color: var(--color-background);
   color: var(--color-foreground);
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-x: hidden;
 }
 
-/* Linear-style gradient borders and glass panels */
+/* Refined Glassmorphism */
 .glass-panel {
-  background-color: rgba(255, 255, 255, 0.45);
+  background-color: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 12px 32px -16px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .dark .glass-panel {
-  background-color: rgba(6, 6, 8, 0.65);
+  background-color: rgba(16, 20, 32, 0.62);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 48px -20px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .glass-navbar {
-  background-color: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+  background-color: rgba(248, 250, 252, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
 }
 
 .dark .glass-navbar {
-  background-color: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  background-color: rgba(8, 10, 16, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 /* Selection Highlight */
 ::-moz-selection {
-  background: hsl(var(--primary) / 0.18);
+  background: hsl(var(--primary) / 0.2);
   color: hsl(var(--primary));
 }
 ::selection {
-  background: hsl(var(--primary) / 0.18);
+  background: hsl(var(--primary) / 0.2);
   color: hsl(var(--primary));
 }
 
-/* Apple/Linear Scrollbar */
+/* Minimal Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -125,60 +138,77 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(140, 140, 140, 0.2);
+  background: rgba(140, 140, 140, 0.25);
   border-radius: 9999px;
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.12);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(140, 140, 140, 0.4);
+  background: rgba(140, 140, 140, 0.45);
 }
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.24);
 }
 
-/* Glow Lights */
+/* Ambient Aurora Glows */
 .glow-spot-1 {
-  background: radial-gradient(circle at center, hsla(262, 83%, 64%, 0.14) 0%, transparent 65%);
+  background: radial-gradient(circle at center, hsla(254, 84%, 64%, 0.14) 0%, transparent 65%);
 }
 .glow-spot-2 {
-  background: radial-gradient(circle at center, hsla(190, 80%, 55%, 0.1) 0%, transparent 65%);
+  background: radial-gradient(circle at center, hsla(190, 90%, 48%, 0.11) 0%, transparent 65%);
 }
 .glow-spot-3 {
-  background: radial-gradient(circle at center, hsla(262, 83%, 64%, 0.07) 0%, transparent 70%);
+  background: radial-gradient(circle at center, hsla(275, 80%, 58%, 0.07) 0%, transparent 70%);
 }
 
-/* Premium gradient borders for cards */
+/* Gradient borders for featured cards */
 .glow-border-card {
   position: relative;
-  background: hsl(var(--card));
-  border-radius: 1rem;
+  border-radius: 1.5rem;
 }
 
 .glow-border-card::before {
   content: "";
   position: absolute;
   inset: -1px;
-  background: linear-gradient(135deg, rgba(168, 85, 247, 0.2) 0%, rgba(99, 102, 241, 0.05) 50%, rgba(6, 182, 212, 0.2) 100%);
+  background: linear-gradient(135deg, rgba(124, 99, 247, 0.24) 0%, rgba(99, 102, 241, 0.05) 50%, rgba(6, 182, 212, 0.24) 100%);
   border-radius: inherit;
   z-index: -1;
   pointer-events: none;
 }
 
 .dark .glow-border-card::before {
-  background: linear-gradient(135deg, rgba(168, 85, 247, 0.15) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(6, 182, 212, 0.15) 100%);
+  background: linear-gradient(135deg, rgba(124, 99, 247, 0.22) 0%, rgba(255, 255, 255, 0.03) 50%, rgba(6, 182, 212, 0.22) 100%);
 }
 
-/* Custom Text Mask for Linear Gradient Text */
+/* Text Gradients */
 .gradient-text-metallic {
-  background: linear-gradient(180deg, #ffffff 0%, #a1a1aa 100%);
+  background: linear-gradient(180deg, #0f172a 0%, #334155 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dark .gradient-text-metallic {
+  background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gradient-text-purple-cyan {
-  background: linear-gradient(135deg, #a855f7 0%, #6366f1 50%, #06b6d4 100%);
+  background: linear-gradient(135deg, hsl(254, 84%, 64%) 0%, hsl(275, 80%, 60%) 50%, hsl(190, 90%, 48%) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+/* Subtle 2.5% SVG Grain Texture Overlay */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 40;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }

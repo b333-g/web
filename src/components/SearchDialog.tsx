@@ -2,13 +2,22 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { Search, FileText, Download, Cpu, GitBranch, Calendar, X, CornerDownLeft } from "lucide-react";
+import {
+  Search,
+  FileText,
+  Cpu,
+  Briefcase,
+  GraduationCap,
+  Code2,
+  X,
+  CornerDownLeft,
+} from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { versionRegistry } from "@/data/versions";
+import { portfolioProjects } from "@/data/versions";
 
 interface SearchItem {
   id: string;
-  category: "Products" | "SDKs" | "Documentation" | "Downloads" | "Changelog" | "Roadmap";
+  category: "Projects" | "SDKs" | "Experience" | "Skills" | "Profile";
   title: string;
   subtitle: string;
   url: string;
@@ -22,85 +31,75 @@ export default function SearchDialog() {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-
-  // Compile search index on load
   const [searchIndex, setSearchIndex] = useState<SearchItem[]>([]);
 
   useEffect(() => {
     const index: SearchItem[] = [];
 
-    // 1. Index products from version registry
-    versionRegistry.filter(v => v.type === "app").forEach(prod => {
-      index.push({
-        id: `prod_${prod.id}`,
-        category: "Products",
-        title: prod.name,
-        subtitle: `Latest version ${prod.version} - Click to see detail specifications`,
-        url: `/products/${prod.id === "truvideo" ? "truvideo-demo" : prod.id === "nckit-demo" ? "nckit-demo" : prod.id}`
-      });
-    });
-
-    // 2. Index SDKs from version registry
-    versionRegistry.filter(v => v.type === "sdk").forEach(sdk => {
-      index.push({
-        id: `sdk_${sdk.id}`,
-        category: "SDKs",
-        title: sdk.name,
-        subtitle: `Android binary integration libraries (${sdk.version})`,
-        url: `/sdks`
-      });
-    });
-
-    // 3. Index Documentation (static categories matching sections)
     index.push(
-      { id: "doc_nckit_setup", category: "Documentation", title: "NCKit Gradle Setup & Installation", subtitle: "Declare dependencies and setup maven repositories", url: "/documentation?cat=nckit&sec=gradle" },
-      { id: "doc_nckit_init", category: "Documentation", title: "NCKit Engine Initialization", subtitle: "Initialize native audio engines with configurations", url: "/documentation?cat=nckit&sec=init" },
-      { id: "doc_nckit_stream", category: "Documentation", title: "NCKit Audio Stream Processing", subtitle: "Clean raw microphone PCM buffer streams in real-time", url: "/documentation?cat=nckit&sec=pcm" },
-      { id: "doc_pub_setup", category: "Documentation", title: "PublisherSDK Integration & Caching", subtitle: "Attribution SDK installation and lifecycle listeners", url: "/documentation?cat=publishersdk&sec=dep" },
-      { id: "doc_pub_event", category: "Documentation", title: "PublisherSDK Event Tracking & Surveys", subtitle: "Log attribution metrics and campaign offerwalls", url: "/documentation?cat=publishersdk&sec=setup" },
-      { id: "doc_bp_memory", category: "Documentation", title: "Android Best Practices: Memory Optimization", subtitle: "Clean native audio memory pointers and prevent memory leaks", url: "/documentation?cat=bestpractices&sec=memory" },
-      { id: "doc_bp_background", category: "Documentation", title: "Android Best Practices: Background Processing", subtitle: "Using WorkManager and Coroutines safely in background tasks", url: "/documentation?cat=bestpractices&sec=background" },
-      { id: "doc_bp_media", category: "Documentation", title: "Android Best Practices: Media Handling", subtitle: "ExoPlayer rendering layouts, hardware acceleration, and audio focus", url: "/documentation?cat=bestpractices&sec=media" }
+      {
+        id: "exp_five_exceptions",
+        category: "Experience",
+        title: "Five Exceptions Software Solutions — Software Engineer",
+        subtitle: "Oct 2025 – Present · Indore · Kotlin, Jetpack Compose, MVVM, Retrofit, Coroutines",
+        url: "/#experience",
+      },
+      {
+        id: "exp_apogaeis",
+        category: "Experience",
+        title: "Apogaeis — Application Developer",
+        subtitle: "Mar 2022 – Sep 2025 · Bengaluru · Java, Kotlin, MVVM, Room, SQLite, gRPC, Firebase",
+        url: "/#experience",
+      }
     );
 
-    // 4. Index Downloads
-    versionRegistry.forEach(pkg => {
+    portfolioProjects.forEach((proj) => {
       index.push({
-        id: `dl_${pkg.id}`,
-        category: "Downloads",
-        title: `${pkg.name} (${pkg.version})`,
-        subtitle: `Download direct installer archive (${pkg.fileSize})`,
-        url: `/downloads`
+        id: `proj_${proj.id}`,
+        category: proj.category === "sdk" ? "SDKs" : "Projects",
+        title: proj.name,
+        subtitle: proj.summary,
+        url: proj.detailPath,
       });
     });
 
-    // 5. Index Changelog entries
-    versionRegistry.forEach(item => {
-      index.push({
-        id: `change_${item.id}`,
-        category: "Changelog",
-        title: `${item.name} Version History`,
-        subtitle: `Review release notes for version ${item.version}`,
-        url: `/changelog`
-      });
-    });
-
-    // 6. Index Roadmap milestones
     index.push(
-      { id: "rm_nckit", category: "Roadmap", title: "Stable NCKit SDK Release", subtitle: "AI core audio cancellation release schedule", url: "/roadmap" },
-      { id: "rm_pub", category: "Roadmap", title: "PublisherSDK Attribution Enhancements", subtitle: "Local database caching expansions over gRPC", url: "/roadmap" },
-      { id: "rm_camera", category: "Roadmap", title: "Camera Utility SDK Launch", subtitle: "Standardize Google CameraX preview controllers", url: "/roadmap" },
-      { id: "rm_video", category: "Roadmap", title: "Video Processing SDK Launch", subtitle: "FFmpeg transcoders and splice services roadmap", url: "/roadmap" },
-      { id: "rm_portal", category: "Roadmap", title: "Developer Portal Expansion", subtitle: "License key telemetry tracking configurations", url: "/roadmap" }
+      {
+        id: "skill_lang",
+        category: "Skills",
+        title: "Languages & Architecture (Kotlin, Java, C++ NDK, MVVM, Clean Architecture)",
+        subtitle: "4+ years native Android & reusable SDK engineering",
+        url: "/#skills",
+      },
+      {
+        id: "skill_media",
+        category: "Skills",
+        title: "Media, Audio & SDKs (DeepFilterNet3, AudioRecord, Camera/Video SDKs, AAR, MRAID)",
+        subtitle: "Real-time noise cancellation, video processing & ad-tech attribution",
+        url: "/#skills",
+      },
+      {
+        id: "edu_vits",
+        category: "Profile",
+        title: "Education: Vindhya Institute of Technology and Science, Satna",
+        subtitle: "Computer Science & Engineering (Jul 2015 – Jun 2019) · Core Java Certification",
+        url: "/about",
+      },
+      {
+        id: "profile_contact",
+        category: "Profile",
+        title: "Contact Badri Prasad Gautam",
+        subtitle: "badrigautam333@gmail.com · +91 6260966455 · Indore, India",
+        url: "/contact",
+      }
     );
 
     setSearchIndex(index);
   }, []);
 
-  // Keyboard shortcut listener (Cmd+K or Ctrl+K)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setIsOpen((prev) => !prev);
       } else if (e.key === "Escape") {
@@ -112,18 +111,21 @@ export default function SearchDialog() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  // Search logic
   useEffect(() => {
     if (!query.trim()) {
       setResults([]);
       return;
     }
 
-    const filtered = searchIndex.filter(item => 
-      item.title.toLowerCase().includes(query.toLowerCase()) ||
-      item.subtitle.toLowerCase().includes(query.toLowerCase()) ||
-      item.category.toLowerCase().includes(query.toLowerCase())
-    ).slice(0, 8); // Cap at 8 results for cleanliness
+    const q = query.toLowerCase();
+    const filtered = searchIndex
+      .filter(
+        (item) =>
+          item.title.toLowerCase().includes(q) ||
+          item.subtitle.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q)
+      )
+      .slice(0, 8);
 
     setResults(filtered);
     setSelectedIndex(0);
@@ -137,7 +139,6 @@ export default function SearchDialog() {
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (results.length === 0) return;
-
     if (e.key === "ArrowDown") {
       e.preventDefault();
       setSelectedIndex((prev) => (prev + 1) % results.length);
@@ -150,29 +151,32 @@ export default function SearchDialog() {
     }
   };
 
-  const getCategoryIcon = (category: string) => {
+  const getCategoryIcon = (category: SearchItem["category"]) => {
     switch (category) {
-      case "Products": return <FileText className="w-4 h-4 text-violet-400" />;
-      case "SDKs": return <Cpu className="w-4 h-4 text-cyan-400" />;
-      case "Documentation": return <FileText className="w-4 h-4 text-emerald-400" />;
-      case "Downloads": return <Download className="w-4 h-4 text-primary" />;
-      case "Changelog": return <GitBranch className="w-4 h-4 text-amber-400" />;
-      case "Roadmap": return <Calendar className="w-4 h-4 text-rose-400" />;
-      default: return <Search className="w-4 h-4" />;
+      case "Projects":
+        return <FileText className="w-4 h-4 text-violet-600 dark:text-violet-400" />;
+      case "SDKs":
+        return <Cpu className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />;
+      case "Experience":
+        return <Briefcase className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />;
+      case "Skills":
+        return <Code2 className="w-4 h-4 text-primary" />;
+      case "Profile":
+        return <GraduationCap className="w-4 h-4 text-rose-600 dark:text-rose-400" />;
     }
   };
 
   return (
     <>
-      {/* Navbar trigger button */}
       <button
         onClick={() => setIsOpen(true)}
-        className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-border bg-card/45 hover:bg-muted/40 transition-colors text-muted-foreground hover:text-foreground text-[10px] sm:text-xs font-semibold cursor-pointer outline-none ml-2"
-        title="Search (Ctrl+K)"
+        className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-border/80 bg-card/45 hover:bg-muted/50 transition-colors text-muted-foreground hover:text-foreground text-[11px] font-medium cursor-pointer outline-none"
+        title="Search portfolio (Ctrl+K)"
+        aria-label="Open portfolio search"
       >
         <Search className="w-3.5 h-3.5" />
-        <span className="hidden sm:inline">Search docs...</span>
-        <kbd className="hidden sm:inline-flex items-center h-4 select-none rounded border border-border bg-muted px-1.5 font-mono text-[9px] font-medium text-muted-foreground/60 leading-none">
+        <span className="hidden sm:inline">Search...</span>
+        <kbd className="hidden sm:inline-flex items-center h-4 select-none rounded border border-border bg-muted px-1.5 font-mono text-[9px] font-medium text-muted-foreground/70 leading-none">
           ⌘K
         </kbd>
       </button>
@@ -180,7 +184,6 @@ export default function SearchDialog() {
       <AnimatePresence>
         {isOpen && (
           <div className="fixed inset-0 z-[100] flex items-start justify-center pt-[10vh] px-4 sm:px-6">
-            {/* Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -189,23 +192,21 @@ export default function SearchDialog() {
               className="fixed inset-0 bg-black/60 backdrop-blur-sm"
             />
 
-            {/* Dialog Container */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: -20 }}
+              initial={{ opacity: 0, scale: 0.96, y: -16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: -20 }}
-              transition={{ duration: 0.2 }}
+              exit={{ opacity: 0, scale: 0.96, y: -16 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
               ref={containerRef}
-              className="w-full max-w-2xl rounded-2xl border border-border bg-zinc-900 shadow-2xl shadow-black/80 flex flex-col overflow-hidden relative z-10"
+              className="w-full max-w-2xl rounded-2xl border border-border bg-card shadow-2xl flex flex-col overflow-hidden relative z-10"
             >
-              {/* Search input line */}
               <div className="flex items-center px-4 py-3.5 border-b border-border/80 gap-3 relative">
                 <Search className="w-5 h-5 text-muted-foreground shrink-0" />
                 <input
                   ref={inputRef}
                   type="text"
                   autoFocus
-                  placeholder="Type to search products, SDKs, documentation..."
+                  placeholder="Search experience, projects, SDKs, skills..."
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   onKeyDown={handleKeyDown}
@@ -214,12 +215,12 @@ export default function SearchDialog() {
                 <button
                   onClick={() => setIsOpen(false)}
                   className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground absolute right-4 transition-colors cursor-pointer"
+                  aria-label="Close search"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              {/* Search results */}
               <div className="max-h-[360px] overflow-y-auto p-2 space-y-1">
                 {results.length > 0 ? (
                   results.map((item, idx) => {
@@ -230,32 +231,38 @@ export default function SearchDialog() {
                         onClick={() => handleSelect(item.url)}
                         onMouseEnter={() => setSelectedIndex(idx)}
                         className={`w-full text-left p-3 rounded-xl flex items-center justify-between transition-all cursor-pointer ${
-                          isSelected 
-                            ? "bg-primary/15 border-l-4 border-l-primary pl-2.5 text-foreground" 
+                          isSelected
+                            ? "bg-primary/15 border-l-4 border-l-primary pl-2.5 text-foreground"
                             : "bg-transparent text-muted-foreground hover:bg-muted/20"
                         }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className={`p-2 rounded-lg ${isSelected ? "bg-primary/20 text-primary" : "bg-muted text-muted-foreground"}`}>
+                          <div
+                            className={`p-2 rounded-lg ${
+                              isSelected
+                                ? "bg-primary/20 text-primary"
+                                : "bg-muted text-muted-foreground"
+                            }`}
+                          >
                             {getCategoryIcon(item.category)}
                           </div>
                           <div className="min-w-0">
-                            <div className="text-xs font-bold text-foreground flex items-center gap-2">
+                            <div className="text-xs font-bold text-foreground flex items-center gap-2 flex-wrap">
                               <span>{item.title}</span>
                               <span className="text-[9px] px-1.5 py-0.5 rounded font-mono font-bold bg-muted text-muted-foreground uppercase border border-border">
                                 {item.category}
                               </span>
                             </div>
-                            <div className="text-[11px] text-muted-foreground font-light truncate max-w-[420px] pt-0.5">
+                            <div className="text-[11px] text-muted-foreground font-light truncate max-w-[440px] pt-0.5">
                               {item.subtitle}
                             </div>
                           </div>
                         </div>
 
                         {isSelected && (
-                          <div className="flex items-center gap-1 text-[9px] text-muted-foreground bg-muted/65 border border-border px-1.5 py-0.5 rounded font-mono">
-                            <span>Select</span>
-                            <CornerDownLeft className="w-3 h-3 text-muted-foreground/60" />
+                          <div className="flex items-center gap-1 text-[9px] text-muted-foreground bg-muted/70 border border-border px-1.5 py-0.5 rounded font-mono shrink-0">
+                            <span>Open</span>
+                            <CornerDownLeft className="w-3 h-3" />
                           </div>
                         )}
                       </button>
@@ -263,17 +270,28 @@ export default function SearchDialog() {
                   })
                 ) : query.trim() ? (
                   <div className="py-12 text-center text-xs text-muted-foreground font-light">
-                    No results found matching &quot;{query}&quot;
+                    No portfolio entries match &quot;{query}&quot;
                   </div>
                 ) : (
                   <div className="py-8 px-4 text-center text-xs text-muted-foreground font-light space-y-3">
-                    <p>Search indexing: <strong>Products, SDKs, API Documentation, Download Registry, Changelogs & Roadmap</strong></p>
-                    <div className="flex flex-wrap justify-center gap-2.5 pt-2">
-                      {["NCKit", "PublisherSDK", "Gita Offline", "GreatGoga", "Installation", "Milestones"].map(tag => (
+                    <p>
+                      Quick jump across <strong>Experience, Projects, SDKs, Skills &amp; Education</strong>
+                    </p>
+                    <div className="flex flex-wrap justify-center gap-2 pt-1">
+                      {[
+                        "TruVideo",
+                        "NCKit",
+                        "DeepFilterNet3",
+                        "GreatGoga",
+                        "PublisherSDK",
+                        "Bhagavad Gita",
+                        "Five Exceptions",
+                        "Apogaeis",
+                      ].map((tag) => (
                         <button
                           key={tag}
                           onClick={() => setQuery(tag)}
-                          className="px-2.5 py-1 rounded bg-card hover:bg-muted border border-border text-[10px] text-foreground font-semibold cursor-pointer"
+                          className="px-2.5 py-1 rounded-lg bg-muted/40 hover:bg-muted border border-border text-[10px] text-foreground font-semibold cursor-pointer transition-colors"
                         >
                           {tag}
                         </button>
@@ -283,15 +301,17 @@ export default function SearchDialog() {
                 )}
               </div>
 
-              {/* Footer hotkeys bar */}
               <div className="px-4 py-2 bg-muted/25 border-t border-border/80 flex justify-between items-center text-[10px] text-muted-foreground font-mono">
                 <div className="flex items-center gap-4">
-                  <span className="flex items-center gap-1"><kbd className="px-1 bg-muted rounded border border-border">↑↓</kbd> Navigation</span>
-                  <span className="flex items-center gap-1"><kbd className="px-1 bg-muted rounded border border-border">Enter</kbd> Open URL</span>
+                  <span className="flex items-center gap-1">
+                    <kbd className="px-1 bg-muted rounded border border-border">↑↓</kbd> Navigate
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <kbd className="px-1 bg-muted rounded border border-border">Enter</kbd> Open
+                  </span>
                 </div>
                 <span>ESC to Close</span>
               </div>
-
             </motion.div>
           </div>
         )}
