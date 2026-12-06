@@ -25,7 +25,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 16);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -34,22 +34,20 @@ export default function Navbar() {
 
   return (
     <motion.header
-      initial={{ y: -80, opacity: 0 }}
+      initial={{ y: -40, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "glass-navbar py-3 shadow-sm shadow-black/5"
-          : "bg-transparent py-4.5"
+      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
+        isScrolled ? "glass-navbar py-3" : "bg-transparent py-4"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between gap-4">
-        {/* Personal Portfolio Brand */}
+      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between gap-4">
+        {/* Clean Personal Identity */}
         <Link
           href="/"
-          className="font-display text-base sm:text-lg font-bold tracking-tight text-foreground flex items-center gap-2.5 group"
+          className="font-display text-sm sm:text-base font-semibold tracking-tight text-foreground flex items-center gap-2.5 group"
         >
-          <span className="relative w-8 h-8 rounded-xl overflow-hidden border border-primary/40 shadow-md shadow-primary/20 group-hover:scale-105 transition-transform shrink-0">
+          <span className="relative w-7 h-7 rounded-full overflow-hidden border border-border group-hover:border-foreground/30 transition-colors shrink-0">
             <Image
               src="/images/badri-avatar.jpg"
               alt="Badri Prasad Gautam"
@@ -58,17 +56,12 @@ export default function Navbar() {
               className="object-cover object-center"
             />
           </span>
-          <span className="flex items-center gap-2">
-            <span className="text-foreground">Badri Gautam</span>
-            <span className="hidden sm:inline-block text-[10px] font-mono font-semibold text-primary px-2 py-0.5 rounded-full bg-primary/10 border border-primary/20">
-              Android Dev
-            </span>
-          </span>
+          <span>Badri Gautam</span>
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-3.5 shrink-0" aria-label="Primary Navigation">
-          <ul className="flex items-center gap-1 p-1 rounded-2xl border border-border/60 bg-card/30 backdrop-blur-md">
+        <nav className="hidden lg:flex items-center gap-3 shrink-0" aria-label="Primary Navigation">
+          <ul className="flex items-center gap-1 p-1 rounded-full border border-border/80 bg-card/50 backdrop-blur-md">
             {navItems.map((item) => {
               const targetHref = item.path === "/projects" ? "/products" : item.path;
               const isActive =
@@ -79,7 +72,7 @@ export default function Navbar() {
                 <li key={item.path} className="relative">
                   <Link
                     href={targetHref}
-                    className={`relative z-10 px-3.5 py-1.5 rounded-xl text-xs font-semibold tracking-wide transition-colors duration-200 block ${
+                    className={`relative z-10 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors duration-200 block ${
                       isActive
                         ? "text-foreground"
                         : "text-muted-foreground hover:text-foreground"
@@ -88,8 +81,8 @@ export default function Navbar() {
                     {isActive && (
                       <motion.span
                         layoutId="activeNavPill"
-                        transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                        className="absolute inset-0 rounded-xl bg-primary/15 border border-primary/25 -z-10"
+                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                        className="absolute inset-0 rounded-full bg-muted border border-border -z-10"
                       />
                     )}
                     {item.label}
@@ -99,53 +92,51 @@ export default function Navbar() {
             })}
           </ul>
 
-          <div className="h-4 w-px bg-border" />
-
           <SearchDialog />
 
           <button
             onClick={toggleTheme}
-            className="p-2 rounded-xl border border-border/70 bg-card/40 hover:bg-muted text-foreground/80 hover:text-foreground transition-colors cursor-pointer"
+            className="p-2 rounded-full border border-border/80 bg-card/50 hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
             aria-label="Toggle theme"
           >
             {theme === "dark" ? (
-              <Sun className="w-4 h-4 text-amber-400" />
+              <Sun className="w-4 h-4" />
             ) : (
-              <Moon className="w-4 h-4 text-indigo-600" />
+              <Moon className="w-4 h-4" />
             )}
           </button>
 
           <Link
             href="/contact"
-            className="px-4 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-semibold flex items-center gap-1.5 hover:opacity-90 transition-all shadow-md shadow-primary/20"
+            className="px-4 py-2 rounded-full bg-primary text-primary-foreground text-xs font-medium flex items-center gap-1.5 hover:opacity-90 transition-opacity"
           >
-            <span>Let&apos;s Talk</span>
+            <span>Get in touch</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
         </nav>
 
         {/* Mobile Navbar Controls */}
-        <div className="flex items-center gap-2.5 lg:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <SearchDialog />
 
           <button
             onClick={toggleTheme}
-            className="p-2 rounded-xl border border-border/70 bg-card/40 hover:bg-muted text-foreground/80 hover:text-foreground transition-colors cursor-pointer"
+            className="p-2 rounded-full border border-border bg-card/60 hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
             aria-label="Toggle theme"
           >
             {theme === "dark" ? (
-              <Sun className="w-4.5 h-4.5 text-amber-400" />
+              <Sun className="w-4 h-4" />
             ) : (
-              <Moon className="w-4.5 h-4.5 text-indigo-600" />
+              <Moon className="w-4 h-4" />
             )}
           </button>
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-xl border border-border/70 bg-card/40 hover:bg-muted text-foreground/80 hover:text-foreground transition-colors cursor-pointer"
+            className="p-2 rounded-full border border-border bg-card/60 hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
             aria-label="Toggle menu"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
@@ -157,11 +148,11 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             className="lg:hidden glass-navbar overflow-hidden border-t border-border mt-3"
           >
-            <nav className="max-w-6xl mx-auto px-6 py-6" aria-label="Mobile Navigation">
-              <ul className="flex flex-col gap-2">
+            <nav className="max-w-6xl mx-auto px-6 py-5" aria-label="Mobile Navigation">
+              <ul className="flex flex-col gap-1.5">
                 {navItems.map((item, idx) => {
                   const targetHref = item.path === "/projects" ? "/products" : item.path;
                   const isActive =
@@ -171,17 +162,17 @@ export default function Navbar() {
                   return (
                     <motion.li
                       key={item.path}
-                      initial={{ x: -16, opacity: 0 }}
+                      initial={{ x: -12, opacity: 0 }}
                       animate={{ x: 0, opacity: 1 }}
-                      transition={{ delay: idx * 0.04 }}
+                      transition={{ delay: idx * 0.03 }}
                     >
                       <Link
                         href={targetHref}
                         onClick={() => setMobileMenuOpen(false)}
-                        className={`text-sm font-semibold block px-4 py-2.5 rounded-xl transition-colors ${
+                        className={`text-sm font-medium block px-4 py-2.5 rounded-xl transition-colors ${
                           isActive
-                            ? "bg-primary/15 text-primary border border-primary/20"
-                            : "text-foreground/80 hover:bg-muted/40 hover:text-foreground"
+                            ? "bg-muted text-foreground border border-border"
+                            : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
                         }`}
                       >
                         {item.label}

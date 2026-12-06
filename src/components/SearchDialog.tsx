@@ -154,15 +154,15 @@ export default function SearchDialog() {
   const getCategoryIcon = (category: SearchItem["category"]) => {
     switch (category) {
       case "Projects":
-        return <FileText className="w-4 h-4 text-violet-600 dark:text-violet-400" />;
+        return <FileText className="w-4 h-4 text-muted-foreground" />;
       case "SDKs":
-        return <Cpu className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />;
+        return <Cpu className="w-4 h-4 text-muted-foreground" />;
       case "Experience":
-        return <Briefcase className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />;
+        return <Briefcase className="w-4 h-4 text-muted-foreground" />;
       case "Skills":
-        return <Code2 className="w-4 h-4 text-primary" />;
+        return <Code2 className="w-4 h-4 text-muted-foreground" />;
       case "Profile":
-        return <GraduationCap className="w-4 h-4 text-rose-600 dark:text-rose-400" />;
+        return <GraduationCap className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
@@ -170,13 +170,13 @@ export default function SearchDialog() {
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-border/80 bg-card/45 hover:bg-muted/50 transition-colors text-muted-foreground hover:text-foreground text-[11px] font-medium cursor-pointer outline-none"
+        className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-border/80 bg-card/50 hover:bg-muted transition-colors text-muted-foreground hover:text-foreground text-[11px] font-medium cursor-pointer outline-none"
         title="Search portfolio (Ctrl+K)"
         aria-label="Open portfolio search"
       >
         <Search className="w-3.5 h-3.5" />
-        <span className="hidden sm:inline">Search...</span>
-        <kbd className="hidden sm:inline-flex items-center h-4 select-none rounded border border-border bg-muted px-1.5 font-mono text-[9px] font-medium text-muted-foreground/70 leading-none">
+        <span className="hidden sm:inline">Search</span>
+        <kbd className="hidden sm:inline-flex items-center h-4 select-none rounded border border-border bg-muted px-1.5 font-mono text-[9px] font-medium text-muted-foreground leading-none">
           ⌘K
         </kbd>
       </button>
@@ -189,19 +189,19 @@ export default function SearchDialog() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsOpen(false)}
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+              className="fixed inset-0 bg-black/50 backdrop-blur-sm"
             />
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: -16 }}
+              initial={{ opacity: 0, scale: 0.97, y: -12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: -16 }}
-              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, scale: 0.97, y: -12 }}
+              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
               ref={containerRef}
               className="w-full max-w-2xl rounded-2xl border border-border bg-card shadow-2xl flex flex-col overflow-hidden relative z-10"
             >
-              <div className="flex items-center px-4 py-3.5 border-b border-border/80 gap-3 relative">
-                <Search className="w-5 h-5 text-muted-foreground shrink-0" />
+              <div className="flex items-center px-4 py-3.5 border-b border-border gap-3 relative">
+                <Search className="w-4 h-4 text-muted-foreground shrink-0" />
                 <input
                   ref={inputRef}
                   type="text"
@@ -210,7 +210,7 @@ export default function SearchDialog() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   onKeyDown={handleKeyDown}
-                  className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground outline-none border-none pr-8 font-light"
+                  className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground outline-none border-none pr-8 font-normal"
                 />
                 <button
                   onClick={() => setIsOpen(false)}
@@ -230,37 +230,31 @@ export default function SearchDialog() {
                         key={item.id}
                         onClick={() => handleSelect(item.url)}
                         onMouseEnter={() => setSelectedIndex(idx)}
-                        className={`w-full text-left p-3 rounded-xl flex items-center justify-between transition-all cursor-pointer ${
+                        className={`w-full text-left p-3 rounded-xl flex items-center justify-between transition-colors cursor-pointer ${
                           isSelected
-                            ? "bg-primary/15 border-l-4 border-l-primary pl-2.5 text-foreground"
-                            : "bg-transparent text-muted-foreground hover:bg-muted/20"
+                            ? "bg-muted text-foreground"
+                            : "bg-transparent text-muted-foreground hover:bg-muted/50"
                         }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <div
-                            className={`p-2 rounded-lg ${
-                              isSelected
-                                ? "bg-primary/20 text-primary"
-                                : "bg-muted text-muted-foreground"
-                            }`}
-                          >
+                          <div className="p-2 rounded-lg bg-background border border-border">
                             {getCategoryIcon(item.category)}
                           </div>
                           <div className="min-w-0">
-                            <div className="text-xs font-bold text-foreground flex items-center gap-2 flex-wrap">
+                            <div className="text-xs font-semibold text-foreground flex items-center gap-2 flex-wrap">
                               <span>{item.title}</span>
-                              <span className="text-[9px] px-1.5 py-0.5 rounded font-mono font-bold bg-muted text-muted-foreground uppercase border border-border">
+                              <span className="text-[9px] px-1.5 py-0.5 rounded font-mono bg-background text-muted-foreground uppercase border border-border">
                                 {item.category}
                               </span>
                             </div>
-                            <div className="text-[11px] text-muted-foreground font-light truncate max-w-[440px] pt-0.5">
+                            <div className="text-[11px] text-muted-foreground truncate max-w-[440px] pt-0.5">
                               {item.subtitle}
                             </div>
                           </div>
                         </div>
 
                         {isSelected && (
-                          <div className="flex items-center gap-1 text-[9px] text-muted-foreground bg-muted/70 border border-border px-1.5 py-0.5 rounded font-mono shrink-0">
+                          <div className="flex items-center gap-1 text-[9px] text-muted-foreground bg-background border border-border px-1.5 py-0.5 rounded font-mono shrink-0">
                             <span>Open</span>
                             <CornerDownLeft className="w-3 h-3" />
                           </div>
@@ -269,13 +263,13 @@ export default function SearchDialog() {
                     );
                   })
                 ) : query.trim() ? (
-                  <div className="py-12 text-center text-xs text-muted-foreground font-light">
+                  <div className="py-12 text-center text-xs text-muted-foreground">
                     No portfolio entries match &quot;{query}&quot;
                   </div>
                 ) : (
-                  <div className="py-8 px-4 text-center text-xs text-muted-foreground font-light space-y-3">
+                  <div className="py-8 px-4 text-center text-xs text-muted-foreground space-y-3">
                     <p>
-                      Quick jump across <strong>Experience, Projects, SDKs, Skills &amp; Education</strong>
+                      Quick jump across <strong className="text-foreground font-medium">Experience, Projects, SDKs &amp; Skills</strong>
                     </p>
                     <div className="flex flex-wrap justify-center gap-2 pt-1">
                       {[
@@ -291,7 +285,7 @@ export default function SearchDialog() {
                         <button
                           key={tag}
                           onClick={() => setQuery(tag)}
-                          className="px-2.5 py-1 rounded-lg bg-muted/40 hover:bg-muted border border-border text-[10px] text-foreground font-semibold cursor-pointer transition-colors"
+                          className="px-2.5 py-1 rounded-full bg-muted/60 hover:bg-muted border border-border text-[10px] text-foreground font-medium cursor-pointer transition-colors"
                         >
                           {tag}
                         </button>
@@ -301,13 +295,13 @@ export default function SearchDialog() {
                 )}
               </div>
 
-              <div className="px-4 py-2 bg-muted/25 border-t border-border/80 flex justify-between items-center text-[10px] text-muted-foreground font-mono">
+              <div className="px-4 py-2 bg-muted/30 border-t border-border flex justify-between items-center text-[10px] text-muted-foreground font-mono">
                 <div className="flex items-center gap-4">
                   <span className="flex items-center gap-1">
-                    <kbd className="px-1 bg-muted rounded border border-border">↑↓</kbd> Navigate
+                    <kbd className="px-1 bg-background rounded border border-border">↑↓</kbd> Navigate
                   </span>
                   <span className="flex items-center gap-1">
-                    <kbd className="px-1 bg-muted rounded border border-border">Enter</kbd> Open
+                    <kbd className="px-1 bg-background rounded border border-border">Enter</kbd> Open
                   </span>
                 </div>
                 <span>ESC to Close</span>

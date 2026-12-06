@@ -111,7 +111,7 @@ export default function ContactPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
-    if (formData.botcheck) return; // Honeypot spam trap
+    if (formData.botcheck) return;
 
     const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
     if (!accessKey) {
@@ -169,10 +169,10 @@ export default function ContactPage() {
       });
 
       confetti({
-        particleCount: 120,
-        spread: 75,
+        particleCount: 80,
+        spread: 60,
         origin: { y: 0.6 },
-        colors: ["#6366f1", "#06b6d4", "#a855f7"],
+        colors: ["#e4e4e7", "#a1a1aa", "#10b981"],
       });
     } catch (err) {
       setSubmitError(
@@ -186,36 +186,33 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-6 pt-32 pb-24 relative min-h-screen">
-      <div className="absolute top-10 left-10 w-96 h-96 rounded-full glow-spot-1 pointer-events-none" />
-
+    <div className="max-w-6xl mx-auto px-6 pt-32 pb-24 relative min-h-screen">
       {/* Header */}
-      <div className="space-y-4 mb-14 text-center md:text-left">
+      <div className="space-y-3 mb-12">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-xs font-semibold text-primary hover:underline group"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors group"
         >
           <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
           <span>Back to Portfolio</span>
         </Link>
         <h1
-          className="font-display font-bold text-foreground tracking-[-0.03em]"
-          style={{ fontSize: "clamp(2.1rem, 4.2vw, 3.25rem)" }}
+          className="font-display font-semibold text-foreground tracking-[-0.03em]"
+          style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}
         >
           Get in Touch
         </h1>
-        <p className="text-sm text-muted-foreground font-light max-w-xl">
+        <p className="text-sm text-muted-foreground max-w-xl leading-relaxed">
           Reach out regarding Android Software Engineer opportunities, Jetpack Compose architecture, reusable Android SDK development, or technical collaborations.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Direct Personal Contact Cards */}
         <div className="lg:col-span-5 space-y-5">
-          {/* Direct Contact Info */}
-          <div className="p-6 rounded-3xl glass-panel space-y-4 relative overflow-hidden">
+          <div className="p-6 rounded-2xl glass-panel space-y-5">
             <div className="flex items-center gap-3.5">
-              <div className="relative w-12 h-12 rounded-2xl overflow-hidden border border-primary/30 shrink-0 shadow-md">
+              <div className="relative w-12 h-12 rounded-xl overflow-hidden border border-border shrink-0">
                 <Image
                   src="/images/badri-avatar.jpg"
                   alt="Badri Prasad Gautam"
@@ -225,22 +222,22 @@ export default function ContactPage() {
                 />
               </div>
               <div>
-                <h2 className="font-display font-bold text-foreground text-base">
+                <h2 className="font-display font-semibold text-foreground text-base">
                   Badri Prasad Gautam
                 </h2>
-                <p className="text-[11px] font-mono text-primary">
+                <p className="text-xs font-mono text-muted-foreground">
                   Android Developer | Software Engineer
                 </p>
               </div>
             </div>
 
-            <div className="space-y-3 text-xs font-mono">
-              <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-background/50 border border-border/70">
+            <div className="space-y-2.5 text-xs font-mono">
+              <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-muted/40 border border-border">
                 <a
                   href="mailto:badrigautam333@gmail.com"
-                  className="flex items-center gap-2 text-foreground hover:text-primary transition-colors truncate"
+                  className="flex items-center gap-2 text-foreground hover:underline truncate"
                 >
-                  <Mail className="w-3.5 h-3.5 text-primary shrink-0" />
+                  <Mail className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
                   <span className="truncate">badrigautam333@gmail.com</span>
                 </a>
                 <button
@@ -250,19 +247,19 @@ export default function ContactPage() {
                   aria-label="Copy email"
                 >
                   {copiedField === "email" ? (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
                   ) : (
                     <Copy className="w-3.5 h-3.5" />
                   )}
                 </button>
               </div>
 
-              <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-background/50 border border-border/70">
+              <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-muted/40 border border-border">
                 <a
                   href="tel:+916260966455"
-                  className="flex items-center gap-2 text-foreground hover:text-primary transition-colors"
+                  className="flex items-center gap-2 text-foreground hover:underline"
                 >
-                  <Phone className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400 shrink-0" />
+                  <Phone className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
                   <span>+91 6260966455</span>
                 </a>
                 <button
@@ -272,34 +269,31 @@ export default function ContactPage() {
                   aria-label="Copy phone number"
                 >
                   {copiedField === "phone" ? (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
                   ) : (
                     <Copy className="w-3.5 h-3.5" />
                   )}
                 </button>
               </div>
 
-              <div className="flex items-center gap-2 p-3 rounded-xl bg-background/50 border border-border/70 text-muted-foreground">
-                <MapPin className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400 shrink-0" />
+              <div className="flex items-center gap-2 p-3 rounded-xl bg-muted/40 border border-border text-muted-foreground">
+                <MapPin className="w-3.5 h-3.5 shrink-0" />
                 <span>Indore, India</span>
               </div>
             </div>
           </div>
 
-          {/* What I Can Help With */}
-          <div className="p-6 rounded-3xl glass-panel space-y-3">
-            <div className="flex items-center gap-2.5">
-              <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">
-                <Briefcase className="w-4 h-4" />
-              </div>
-              <h3 className="font-display font-bold text-foreground text-sm">
+          <div className="p-6 rounded-2xl glass-panel space-y-3">
+            <div className="flex items-center gap-2">
+              <Briefcase className="w-4 h-4 text-muted-foreground" />
+              <h3 className="font-display font-semibold text-foreground text-sm">
                 Role &amp; Collaboration Focus
               </h3>
             </div>
-            <p className="text-xs text-muted-foreground font-light leading-relaxed">
+            <p className="text-xs text-muted-foreground leading-relaxed">
               4+ years across production Android apps, reusable Kotlin/Java SDKs, camera/media capture, DeepFilterNet3 real-time audio denoising, and gRPC/REST architectures.
             </p>
-            <div className="flex flex-wrap gap-2 pt-1">
+            <div className="flex flex-wrap gap-1.5 pt-1">
               {[
                 "Android Engineer",
                 "Jetpack Compose",
@@ -308,7 +302,7 @@ export default function ContactPage() {
               ].map((badge) => (
                 <span
                   key={badge}
-                  className="text-[10px] font-mono font-semibold px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-400"
+                  className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-muted border border-border text-muted-foreground"
                 >
                   {badge}
                 </span>
@@ -316,12 +310,11 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* LinkedIn & Quick Nav */}
-          <div className="p-6 rounded-3xl glass-panel flex items-center justify-between gap-4">
+          <div className="p-5 rounded-2xl glass-panel flex items-center justify-between gap-4">
             <div className="space-y-0.5">
-              <div className="text-xs font-bold text-foreground flex items-center gap-1.5">
-                <Cpu className="w-3.5 h-3.5 text-primary" />
-                <span>Professional Profile</span>
+              <div className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+                <Cpu className="w-3.5 h-3.5 text-muted-foreground" />
+                <span>LinkedIn</span>
               </div>
               <div className="text-[11px] font-mono text-muted-foreground">
                 linkedin.com/in/badri-gautam
@@ -331,9 +324,9 @@ export default function ContactPage() {
               href="https://www.linkedin.com/in/badri-gautam"
               target="_blank"
               rel="noreferrer"
-              className="px-4 py-2.5 rounded-xl border border-border bg-card hover:bg-muted text-foreground text-xs font-bold flex items-center gap-2 transition-all"
+              className="px-4 py-2 rounded-full border border-border bg-card hover:bg-muted text-foreground text-xs font-medium flex items-center gap-2 transition-colors"
             >
-              <LinkedinIcon className="w-4 h-4 text-primary" />
+              <LinkedinIcon className="w-3.5 h-3.5" />
               <span>Connect</span>
             </a>
           </div>
@@ -341,10 +334,9 @@ export default function ContactPage() {
 
         {/* Right Column: Contact Form */}
         <div className="lg:col-span-7">
-          <div className="glass-panel p-8 rounded-3xl relative">
+          <div className="glass-panel p-7 sm:p-8 rounded-2xl">
             {!isSuccess ? (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                {/* Honeypot spam protection */}
+              <form onSubmit={handleSubmit} className="space-y-5">
                 <input
                   type="checkbox"
                   name="botcheck"
@@ -377,11 +369,11 @@ export default function ContactPage() {
                   </div>
                 )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="space-y-1.5">
                     <label
                       htmlFor="name"
-                      className="text-xs font-bold text-foreground/85 uppercase tracking-wider"
+                      className="text-xs font-medium text-foreground"
                     >
                       Your Name
                     </label>
@@ -391,22 +383,22 @@ export default function ContactPage() {
                       name="name"
                       value={formData.name}
                       onChange={handleInputChange}
-                      className={`w-full px-4 py-3 rounded-xl border bg-background/60 text-foreground text-xs outline-none transition-all focus:ring-2 focus:ring-primary/25 ${
+                      className={`w-full px-3.5 py-2.5 rounded-xl border bg-background text-foreground text-xs outline-none transition-colors focus:ring-2 focus:ring-foreground/15 ${
                         errors.name
-                          ? "border-rose-500/80 focus:border-rose-500"
-                          : "border-border focus:border-primary"
+                          ? "border-rose-500 focus:border-rose-500"
+                          : "border-border focus:border-foreground/40"
                       }`}
                       placeholder="Recruiter / Engineering Lead"
                     />
                     {errors.name && (
-                      <p className="text-[10px] text-rose-500 font-semibold">{errors.name}</p>
+                      <p className="text-[10px] text-rose-500 font-medium">{errors.name}</p>
                     )}
                   </div>
 
                   <div className="space-y-1.5">
                     <label
                       htmlFor="email"
-                      className="text-xs font-bold text-foreground/85 uppercase tracking-wider"
+                      className="text-xs font-medium text-foreground"
                     >
                       Email Address
                     </label>
@@ -416,15 +408,15 @@ export default function ContactPage() {
                       name="email"
                       value={formData.email}
                       onChange={handleInputChange}
-                      className={`w-full px-4 py-3 rounded-xl border bg-background/60 text-foreground text-xs outline-none transition-all focus:ring-2 focus:ring-primary/25 ${
+                      className={`w-full px-3.5 py-2.5 rounded-xl border bg-background text-foreground text-xs outline-none transition-colors focus:ring-2 focus:ring-foreground/15 ${
                         errors.email
-                          ? "border-rose-500/80 focus:border-rose-500"
-                          : "border-border focus:border-primary"
+                          ? "border-rose-500 focus:border-rose-500"
+                          : "border-border focus:border-foreground/40"
                       }`}
                       placeholder="name@company.com"
                     />
                     {errors.email && (
-                      <p className="text-[10px] text-rose-500 font-semibold">{errors.email}</p>
+                      <p className="text-[10px] text-rose-500 font-medium">{errors.email}</p>
                     )}
                   </div>
                 </div>
@@ -432,7 +424,7 @@ export default function ContactPage() {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="subject"
-                    className="text-xs font-bold text-foreground/85 uppercase tracking-wider"
+                    className="text-xs font-medium text-foreground"
                   >
                     Topic
                   </label>
@@ -441,7 +433,7 @@ export default function ContactPage() {
                     name="subject"
                     value={formData.subject}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 rounded-xl border border-border bg-background/60 text-foreground text-xs outline-none focus:border-primary focus:ring-2 focus:ring-primary/25 cursor-pointer font-semibold"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-border bg-background text-foreground text-xs outline-none focus:border-foreground/40 focus:ring-2 focus:ring-foreground/15 cursor-pointer font-medium"
                   >
                     <option value="hiring">Android Developer / Software Engineer Role</option>
                     <option value="sdk">Android SDK Architecture &amp; Media Engineering</option>
@@ -453,7 +445,7 @@ export default function ContactPage() {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="message"
-                    className="text-xs font-bold text-foreground/85 uppercase tracking-wider"
+                    className="text-xs font-medium text-foreground"
                   >
                     Message
                   </label>
@@ -463,31 +455,31 @@ export default function ContactPage() {
                     value={formData.message}
                     onChange={handleInputChange}
                     rows={5}
-                    className={`w-full px-4 py-3 rounded-xl border bg-background/60 text-foreground text-xs outline-none transition-all focus:ring-2 focus:ring-primary/25 resize-none ${
+                    className={`w-full px-3.5 py-2.5 rounded-xl border bg-background text-foreground text-xs outline-none transition-colors focus:ring-2 focus:ring-foreground/15 resize-none ${
                       errors.message
-                        ? "border-rose-500/80 focus:border-rose-500"
-                        : "border-border focus:border-primary"
+                        ? "border-rose-500 focus:border-rose-500"
+                        : "border-border focus:border-foreground/40"
                     }`}
                     placeholder="Share role details, project requirements, or questions..."
                   />
                   {errors.message && (
-                    <p className="text-[10px] text-rose-500 font-semibold">{errors.message}</p>
+                    <p className="text-[10px] text-rose-500 font-medium">{errors.message}</p>
                   )}
                 </div>
 
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3.5 rounded-xl bg-primary text-primary-foreground font-semibold flex items-center justify-center gap-2 transition-all hover:opacity-95 disabled:opacity-50 cursor-pointer text-xs shadow-lg shadow-primary/20"
+                  className="w-full py-3 rounded-full bg-primary text-primary-foreground font-medium flex items-center justify-center gap-2 transition-opacity hover:opacity-90 disabled:opacity-50 cursor-pointer text-xs"
                 >
                   {isSubmitting ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Sending to Gmail...</span>
+                      <span>Sending...</span>
                     </>
                   ) : (
                     <>
-                      <Send className="w-4 h-4" />
+                      <Send className="w-3.5 h-3.5" />
                       <span>Send Message</span>
                     </>
                   )}
@@ -495,15 +487,15 @@ export default function ContactPage() {
               </form>
             ) : (
               <div className="py-12 flex flex-col items-center justify-center text-center space-y-4">
-                <CheckCircle className="w-16 h-16 text-emerald-500" />
-                <h3 className="font-display text-2xl font-bold text-foreground">
-                  Message Sent!
+                <CheckCircle className="w-12 h-12 text-emerald-500" />
+                <h3 className="font-display text-2xl font-semibold text-foreground">
+                  Message Sent
                 </h3>
-                <p className="text-xs text-muted-foreground max-w-sm font-light leading-relaxed">
+                <p className="text-xs text-muted-foreground max-w-sm leading-relaxed">
                   Your message has been delivered to{" "}
                   <a
                     href="mailto:badrigautam333@gmail.com"
-                    className="text-primary font-semibold hover:underline"
+                    className="text-foreground font-medium underline"
                   >
                     badrigautam333@gmail.com
                   </a>
@@ -512,7 +504,7 @@ export default function ContactPage() {
                 </p>
                 <button
                   onClick={() => setIsSuccess(false)}
-                  className="mt-4 px-6 py-2.5 rounded-xl border border-border bg-card text-xs font-semibold hover:bg-muted transition-colors cursor-pointer"
+                  className="mt-2 px-5 py-2 rounded-full border border-border bg-card text-xs font-medium hover:bg-muted transition-colors cursor-pointer"
                 >
                   Send Another Message
                 </button>

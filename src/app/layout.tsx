@@ -126,7 +126,7 @@ export default function RootLayout({
               (function() {
                 try {
                   var savedTheme = localStorage.getItem('theme');
-                  var theme = savedTheme || 'dark';
+                  var theme = savedTheme || 'light';
                   if (theme === 'dark') {
                     document.documentElement.classList.add('dark');
                   } else {
