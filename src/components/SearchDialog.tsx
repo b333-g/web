@@ -82,7 +82,7 @@ export default function SearchDialog() {
         id: "edu_vits",
         category: "Profile",
         title: "Education: Vindhya Institute of Technology and Science, Satna",
-        subtitle: "Computer Science & Engineering (Jul 2015 – Jun 2019) · Core Java Certification",
+        subtitle: "B.E. (Bachelor of Engineering) — Computer Science & Engineering (Jul 2015 – Jun 2019) · Core Java Certification",
         url: "/about",
       },
       {

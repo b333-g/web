@@ -231,8 +231,8 @@ export default function AboutPage() {
           <h3 className="font-display text-lg font-semibold text-foreground">
             Vindhya Institute of Technology and Science, Satna
           </h3>
-          <p className="text-xs sm:text-sm text-muted-foreground">
-            Computer Science &amp; Engineering
+          <p className="text-xs sm:text-sm font-medium text-foreground/90">
+            B.E. (Bachelor of Engineering) — Computer Science &amp; Engineering
           </p>
           <p className="text-xs font-mono text-muted-foreground">Jul 2015 – Jun 2019</p>
         </div>
