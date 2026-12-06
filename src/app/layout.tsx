@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollProgress from "@/components/ScrollProgress";
+import VisitSourceTracker from "@/components/VisitSourceTracker";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -140,6 +141,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col font-sans bg-background text-foreground selection:bg-primary/20 selection:text-primary relative">
         <div className="grain-overlay" aria-hidden="true" />
         <ThemeProvider>
+          <VisitSourceTracker />
           <ScrollProgress />
           <div className="flex flex-col min-h-screen relative z-10">
             <Navbar />

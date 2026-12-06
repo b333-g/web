@@ -15,8 +15,14 @@ import {
   Cpu,
   Copy,
   CheckCircle2,
+  AlertCircle,
 } from "lucide-react";
 import confetti from "canvas-confetti";
+import {
+  collectVisitContext,
+  VISIT_CONTEXT_KEY,
+  type VisitContext,
+} from "@/components/VisitSourceTracker";
 
 const LinkedinIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
@@ -34,14 +40,23 @@ const LinkedinIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
+const topicLabels: Record<string, string> = {
+  hiring: "Android Developer / Software Engineer Role",
+  sdk: "Android SDK Architecture & Media Engineering",
+  collaboration: "Project Discussion / Technical Collaboration",
+  general: "General Inquiry",
+};
+
 export default function ContactPage() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     subject: "hiring",
     message: "",
+    botcheck: "",
   });
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [copiedField, setCopiedField] = useState<string | null>(null);
@@ -80,25 +95,94 @@ export default function ContactPage() {
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: "" }));
     }
+    if (submitError) setSubmitError(null);
+  };
+
+  const getVisitDetails = (): VisitContext | null => {
+    try {
+      const saved = sessionStorage.getItem(VISIT_CONTEXT_KEY);
+      if (saved) return JSON.parse(saved) as VisitContext;
+      return collectVisitContext();
+    } catch {
+      return null;
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
+    if (formData.botcheck) return; // Honeypot spam trap
+
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+    if (!accessKey) {
+      setSubmitError(
+        "Web3Forms key is not configured yet (NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY). You can email directly at badrigautam333@gmail.com."
+      );
+      return;
+    }
 
     setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 900));
+    setSubmitError(null);
 
-    setIsSubmitting(false);
-    setIsSuccess(true);
-    setFormData({ name: "", email: "", subject: "hiring", message: "" });
+    const visit = getVisitDetails();
+    const topicText = topicLabels[formData.subject] || formData.subject;
 
-    confetti({
-      particleCount: 120,
-      spread: 75,
-      origin: { y: 0.6 },
-      colors: ["#6366f1", "#06b6d4", "#a855f7"],
-    });
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `[Portfolio] ${topicText} — from ${formData.name.trim()}`,
+          from_name: formData.name.trim(),
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          replyto: formData.email.trim(),
+          topic: topicText,
+          message: formData.message.trim(),
+          visitor_source: visit?.source || "Direct",
+          instagram_in_app: visit?.inAppBrowser ? "Yes" : "No",
+          referrer_url: visit?.referrer || "None",
+          landing_page: visit?.landingPath || "/contact",
+          device_os: visit?.deviceOs || "Unknown",
+          timezone: visit?.timezone || "Unknown",
+          arrived_at: visit?.arrivedAt || new Date().toISOString(),
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Failed to send message via Web3Forms.");
+      }
+
+      setIsSuccess(true);
+      setFormData({
+        name: "",
+        email: "",
+        subject: "hiring",
+        message: "",
+        botcheck: "",
+      });
+
+      confetti({
+        particleCount: 120,
+        spread: 75,
+        origin: { y: 0.6 },
+        colors: ["#6366f1", "#06b6d4", "#a855f7"],
+      });
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : "Unable to send message right now. Please email badrigautam333@gmail.com directly."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -260,6 +344,39 @@ export default function ContactPage() {
           <div className="glass-panel p-8 rounded-3xl relative">
             {!isSuccess ? (
               <form onSubmit={handleSubmit} className="space-y-6">
+                {/* Honeypot spam protection */}
+                <input
+                  type="checkbox"
+                  name="botcheck"
+                  className="hidden"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  checked={Boolean(formData.botcheck)}
+                  onChange={(e) =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      botcheck: e.target.checked ? "1" : "",
+                    }))
+                  }
+                />
+
+                {submitError && (
+                  <div className="p-3.5 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400 text-xs flex items-start gap-2.5">
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                    <div className="space-y-1">
+                      <p className="font-medium">{submitError}</p>
+                      <a
+                        href={`mailto:badrigautam333@gmail.com?subject=${encodeURIComponent(
+                          topicLabels[formData.subject] || "Portfolio Inquiry"
+                        )}&body=${encodeURIComponent(formData.message)}`}
+                        className="underline font-semibold inline-block"
+                      >
+                        Open default email app instead
+                      </a>
+                    </div>
+                  </div>
+                )}
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="space-y-1.5">
                     <label
@@ -366,7 +483,7 @@ export default function ContactPage() {
                   {isSubmitting ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Sending Message...</span>
+                      <span>Sending to Gmail...</span>
                     </>
                   ) : (
                     <>
@@ -380,17 +497,18 @@ export default function ContactPage() {
               <div className="py-12 flex flex-col items-center justify-center text-center space-y-4">
                 <CheckCircle className="w-16 h-16 text-emerald-500" />
                 <h3 className="font-display text-2xl font-bold text-foreground">
-                  Message Received
+                  Message Sent!
                 </h3>
                 <p className="text-xs text-muted-foreground max-w-sm font-light leading-relaxed">
-                  Thanks for reaching out! For urgent inquiries, feel free to email{" "}
+                  Your message has been delivered to{" "}
                   <a
                     href="mailto:badrigautam333@gmail.com"
                     className="text-primary font-semibold hover:underline"
                   >
                     badrigautam333@gmail.com
-                  </a>{" "}
-                  or call <span className="font-mono">+91 6260966455</span>.
+                  </a>
+                  . I&apos;ll get back to you soon — or feel free to call{" "}
+                  <span className="font-mono">+91 6260966455</span>.
                 </p>
                 <button
                   onClick={() => setIsSuccess(false)}
